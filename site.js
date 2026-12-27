@@ -28,10 +28,10 @@ tabs.forEach((tab,i)=>{
   if(n!==undefined){e.preventDefault();selectTab(tabs[n],true)}
  });
 });
-if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+if(document.body.matches('.academy,.hotel,.homes')&&'IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
  const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
   if(entry.isIntersecting){entry.target.classList.add('seen');observer.unobserve(entry.target)}
  }),{threshold:.08});
  document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
- document.documentElement.classList.add('motion-ready');
+ document.body.classList.add('motion-ready');
 }

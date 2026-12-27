@@ -1,0 +1,190 @@
+:root{--ease-out:cubic-bezier(.23,1,.32,1)}
+.sitehead nav a[aria-current=page]{text-decoration:underline;text-underline-offset:6px}
+.menu-toggle{display:none}
+.page-hero{display:grid;grid-template-columns:1fr 1fr;min-height:clamp(330px,35vw,580px);border-bottom:2px solid var(--ink)}
+.page-intro{padding:clamp(28px,6vw,100px);display:flex;flex-direction:column;justify-content:center;align-items:start;gap:16px}
+.page-hero figure{margin:0;min-height:300px;overflow:hidden}
+.page-intro h1{font-size:clamp(45px,6vw,100px)}
+.page-intro p,.gallery-head p,.contact-page>div>p{font-size:clamp(17px,1.5vw,22px);color:var(--muted)}
+.detail-list{display:grid;gap:30px}
+.detail-card{display:grid;grid-template-columns:1.15fr 1fr;min-height:clamp(240px,26vw,440px);border:1px solid var(--ink);overflow:hidden}
+.detail-card:nth-child(even){grid-template-columns:1fr 1.15fr}
+.detail-card:nth-child(even) img{order:2}
+.detail-card>div{padding:clamp(22px,4vw,65px);display:flex;flex-direction:column;justify-content:center;align-items:start;gap:14px}
+.detail-card h2,.process-step h2{font-size:clamp(30px,4vw,60px)}
+.detail-card p,.process-step p{color:var(--muted);font-size:18px}
+.detail-card img{min-height:240px;max-height:500px}
+.process-grid,.gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.process-step{border:1px solid var(--ink);padding:clamp(20px,3vw,50px);display:grid;align-content:start;gap:16px;min-height:220px}
+.gallery-head h1,.contact-page h1{margin:16px 0}
+.gallery-item{padding:0;border:1px solid var(--ink);background:var(--paper);color:var(--ink);text-align:left;overflow:hidden}
+.gallery-item img{height:clamp(180px,23vw,370px)}
+.gallery-item span{display:flex;justify-content:space-between;padding:16px;gap:10px}
+.gallery-item i{font-style:normal}
+.lightbox{width:min(1000px,94vw);max-width:94vw;border:2px solid var(--ink);background:var(--paper);color:var(--ink);padding:14px}
+.lightbox::backdrop{background:rgba(0,0,0,.78)}
+.lightbox img{height:min(65vh,700px);object-fit:contain;background:#252525}
+.lightbox-top,.lightbox-controls{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0}
+.lightbox button{background:transparent;color:inherit;border:1px solid currentColor;padding:6px 12px}
+.contact-page{display:grid;grid-template-columns:1fr 1fr;gap:clamp(25px,6vw,100px)}
+.contact-page figure{margin:25px 0 0;height:clamp(200px,25vw,420px);overflow:hidden}
+.contact-form{display:grid;gap:15px;align-content:start;border:1px solid var(--ink);padding:clamp(22px,3vw,50px)}
+.contact-form h2{font-size:clamp(30px,3vw,48px)}
+.contact-form label{display:grid;gap:5px;font-weight:700}
+.contact-form input,.contact-form select,.contact-form textarea{width:100%;padding:12px;border:1px solid var(--ink);background:var(--paper);color:var(--ink)}
+.contact-form .action{justify-self:start}
+.inner .page-hero figure img{object-position:center}
+@media(max-width:900px){.menu-toggle{display:block;border:1px solid currentColor;background:transparent;color:inherit;padding:8px 12px}.sitehead{flex-wrap:wrap}.sitehead nav{display:none;width:100%;padding:12px 0;align-items:start}.sitehead nav.open{display:flex}.page-hero,.contact-page{grid-template-columns:1fr}.page-hero figure{height:260px;min-height:0}.detail-card,.detail-card:nth-child(even){grid-template-columns:1fr}.detail-card:nth-child(even) img{order:0}.process-grid,.gallery-grid{grid-template-columns:1fr}.gallery-item img{height:250px}}
+
+/* Academic studio · bright classroom posters */
+.academy{--paper:#fff4cf;--ink:#172b79;--red:#d94225;--line:#172b79;--muted:#35457b;background:var(--paper)}
+.academy .sitehead{background:#fff4cf;border-bottom:3px solid var(--ink)}
+.academy .brand{color:#2445bd}
+.academy .action{background:#2445bd;border:2px solid #2445bd;color:white;border-radius:28px}
+.academy .action.ghost{background:transparent;color:#2445bd}
+.academy:not(.inner) .hero{background:#b9d9fa;border-bottom:3px solid var(--ink);grid-template-columns:48% 52%}
+.academy .hero-copy{padding:clamp(30px,5vw,85px);color:#172b79}
+.academy h1,.academy h2{font-family:Arial,Helvetica,sans-serif;font-weight:800;letter-spacing:-.065em}
+.academy .hero h1{text-transform:none;font-size:clamp(54px,7.2vw,120px);line-height:.94}
+.academy .hero-copy:before{content:"LEARNING STUDIO / 01";color:#2445bd}
+.academy .hero-figure{margin:clamp(18px,3vw,48px) clamp(20px,5vw,80px) clamp(18px,3vw,48px) 0;border:3px solid #172b79;border-radius:48% 48% 14px 14px;box-shadow:9px 9px 0 #2445bd}
+.academy .hero-figure img{filter:none}
+.academy .hero:after{display:none}
+.academy .figure-label{background:#ffe066;color:#172b79;border:1px solid #172b79}
+.academy .section{border-bottom:2px solid #172b79}
+.academy .tiles{background:transparent;border:0;gap:18px;grid-template-columns:repeat(3,1fr)}
+.academy .tile{border:2px solid #172b79;border-radius:18px;overflow:hidden;box-shadow:5px 5px 0 #172b79;background:#ffe066}
+.academy .tile:nth-child(2){background:#b9d9fa}
+.academy .tile:nth-child(3){background:#f4ac91}
+.academy .tile-line{background:#2445bd}
+.academy .story{background:#b9d9fa}
+.academy .story figure,.academy .show-grid,.academy .detail-card,.academy .gallery-item,.academy .contact-form{border:2px solid #172b79;border-radius:18px;overflow:hidden}
+.academy .showcase{background:#ffe066}
+.academy .closing{background:#2445bd;color:white}
+.academy .page-hero{background:#b9d9fa}
+.academy .process-step{background:#ffe066;border:2px solid #172b79;border-radius:18px}
+.academy .process-step:nth-child(2){background:#b9d9fa}.academy .process-step:nth-child(3){background:#f4ac91}
+@media(max-width:800px){.academy:not(.inner) .hero{grid-template-columns:1fr}.academy .hero-figure{margin:0 26px 26px;height:290px}.academy .tiles{grid-template-columns:1fr}}
+
+/* Hospitality · warm travel magazine */
+.hotel{--paper:#f6eee1;--ink:#39231c;--red:#a1472e;--muted:#70594d;--line:#39231c;background:var(--paper)}
+.hotel h1,.hotel h2,.hotel h3,.hotel .brand{font-family:Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:-.045em}
+.hotel .brand{font-size:27px}
+.hotel .sitehead{border-bottom:1px solid #ad8b72}
+.hotel .action{border-radius:0;background:#8c3e28;border-color:#8c3e28;color:white}
+.hotel .action.ghost{background:transparent;border-color:currentColor;color:inherit}
+.hotel:not(.inner) .hero{min-height:clamp(480px,49vw,780px);padding:clamp(25px,6vw,100px);color:#fff;align-items:end}
+.hotel:not(.inner) .hero-figure:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(27,15,9,.78),rgba(27,15,9,0) 72%)}
+.hotel:not(.inner) .hero-copy{border:0;background:transparent;width:min(780px,100%);padding:0;color:white}
+.hotel .hero h1{font-size:clamp(62px,9vw,150px);font-style:italic}
+.hotel .hero .eyebrow:before{background:#f6eee1}
+.hotel .hero .action.ghost{color:white}
+.hotel .figure-label{background:#f6eee1;color:#39231c;z-index:2}
+.hotel .section{border-bottom:1px solid #b69a83}
+.hotel .section-head{grid-template-columns:1fr 2fr}
+.hotel .tiles{border:0;gap:22px;background:transparent}
+.hotel .tile{background:transparent}
+.hotel .tile-photo{height:clamp(180px,22vw,340px);border:0}
+.hotel .tile-copy{padding:18px 0}
+.hotel .story figure{border:0}
+.hotel .showcase{background:#e9d9c6}
+.hotel .closing{background:#8c3e28}
+.hotel .page-hero{background:#e9d9c6}
+.hotel .detail-card,.hotel .contact-form{border:1px solid #ad8b72}
+.hotel .process-step{border-width:0 0 1px}
+
+/* Jewellery · dark catalogue, gold foil */
+.jewels{--paper:#21191b;--ink:#f1dfbd;--red:#c9a568;--muted:#c8b9a4;--line:#b29259;background:#181215;color:var(--ink)}
+.jewels h1,.jewels h2,.jewels h3,.jewels .brand{font-family:Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:-.045em}
+.jewels .sitehead{background:#181215;border-bottom:1px solid #806b4c}
+.jewels .brand{font-size:27px}
+.jewels .sitehead nav{font-size:13px;letter-spacing:.06em}
+.jewels .action{background:#d0ae72;color:#21191b;border:1px solid #d0ae72}
+.jewels .action.ghost{background:transparent;color:#f1dfbd}
+.jewels:not(.inner) .hero{grid-template-columns:46% 54%;direction:rtl;background:#21191b;border-color:#806b4c}
+.jewels .hero-copy,.jewels .hero-figure{direction:ltr}
+.jewels .hero-copy{padding:clamp(30px,5vw,88px)}
+.jewels .hero-figure{border:0;border-right:1px solid #806b4c}
+.jewels .hero-figure img{object-position:50% 30%}
+.jewels .hero h1{font-size:clamp(52px,7.5vw,120px);font-style:italic}
+.jewels .figure-label{background:#21191b;color:#d0ae72;border-color:#806b4c}
+.jewels .section,.jewels .detail-card,.jewels .contact-form{border-color:#806b4c}
+.jewels .tiles{background:transparent;border-color:#806b4c;gap:18px}
+.jewels .tile{border:1px solid #806b4c;background:#21191b}
+.jewels .story,.jewels .showcase,.jewels .page-hero{background:#2d2225}
+.jewels .show-panel,.jewels .tab{background:#21191b;color:var(--ink)}
+.jewels .tab[aria-selected=true]{background:#d0ae72;color:#21191b}
+.jewels .closing{background:#38272b;color:var(--ink)}
+.jewels .dialog,.jewels .lightbox{background:#21191b;color:var(--ink)}
+.jewels .dialog input,.jewels .dialog textarea{background:#30252a;color:var(--ink)}
+@media(max-width:800px){.jewels:not(.inner) .hero{grid-template-columns:1fr;direction:ltr}.jewels .hero-figure{border:0}}
+
+/* Property practice · architectural survey */
+.homes{--paper:#e7ebe4;--ink:#21352d;--red:#456a53;--muted:#4c6155;--line:#21352d;background:var(--paper)}
+.homes .sitehead{border-bottom:2px solid #21352d}
+.homes .brand{letter-spacing:-.06em}
+.homes h1,.homes h2{font-family:Arial,Helvetica,sans-serif;font-weight:700;letter-spacing:-.07em}
+.homes .action{border-radius:0;background:#294a38;border-color:#294a38;color:#f3f5ee}
+.homes .action.ghost{background:transparent;color:var(--ink)}
+.homes:not(.inner) .hero{background:#dbe4d8;padding-top:clamp(28px,4vw,70px)}
+.homes .hero h1{text-transform:none;line-height:.95;font-size:clamp(55px,8vw,135px)}
+.homes .hero-figure{border:2px solid #21352d;border-bottom:0}
+.homes .section{border-bottom:1px solid #53695a}
+.homes .tiles{gap:1px;background:#53695a;border-color:#53695a}
+.homes .tile{background:#f1f3eb;border:0}
+.homes .story,.homes .page-hero{background:#dbe4d8}
+.homes .showcase{background:#d3ded1}
+.homes .show-grid,.homes .detail-card{border:1px solid #53695a}
+.homes .closing{background:#294a38}
+.homes .process-step{border-top:4px solid #294a38}
+.homes .gallery-item span{font-family:var(--mono);font-size:13px;text-transform:uppercase}
+
+/* Scroll motion is enabled only for selected sites. */
+.academy.motion-ready .tile:nth-child(2){transition-delay:60ms}
+.academy.motion-ready .tile:nth-child(3){transition-delay:120ms}
+.academy.motion-ready .reveal:not(.seen),.hotel.motion-ready .reveal:not(.seen),.homes.motion-ready .reveal:not(.seen){transform:translateY(16px)}
+@supports(animation-timeline:view()){
+ @media(prefers-reduced-motion:no-preference){
+  .hotel .story figure img,.homes .story figure img{animation:photo-drift linear both;animation-timeline:view();animation-range:entry 0% exit 100%}
+  @keyframes photo-drift{from{transform:scale(1.08) translateY(-2%)}to{transform:scale(1.08) translateY(2%)}}
+ }
+}
+@media(prefers-reduced-motion:reduce){.motion-ready .reveal:not(.seen){opacity:1!important;transform:none!important}.hotel .story figure img,.homes .story figure img{animation:none!important}}
+
+/* The inner pages follow each site's own composition. */
+.academy .page-hero figure{margin:22px 5vw 22px 0;border:3px solid var(--ink);border-radius:45% 45% 16px 16px;box-shadow:7px 7px 0 #2445bd}
+.academy .detail-card,.academy .gallery-item{border-radius:18px;box-shadow:4px 4px 0 #172b79}
+.academy .process-grid{gap:20px}
+.academy .process-step{box-shadow:5px 5px 0 #172b79}
+.hotel .page-hero{position:relative;display:flex;align-items:end;min-height:clamp(370px,40vw,650px);color:white}
+.hotel .page-hero figure{position:absolute;inset:0}
+.hotel .page-hero figure:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(37,20,12,.78),transparent 80%)}
+.hotel .page-intro{position:relative;z-index:1;padding:clamp(30px,5vw,90px)}
+.hotel .page-intro h1{font-size:clamp(58px,8vw,130px);font-style:italic}
+.hotel .page-intro p{color:#fff}
+.hotel .detail-card{border:0;border-bottom:1px solid #ad8b72}
+.hotel .gallery-grid{grid-template-columns:1.5fr 1fr 1fr}
+.hotel .gallery-item img{height:clamp(230px,29vw,470px)}
+.jewels .page-hero{grid-template-columns:1fr 1fr;direction:rtl}
+.jewels .page-intro,.jewels .page-hero figure{direction:ltr}
+.jewels .page-intro h1{font-style:italic}
+.jewels .detail-card{border:1px solid #806b4c}
+.jewels .gallery-grid{gap:24px}
+.jewels .gallery-item{border-color:#806b4c}
+.homes .page-hero{grid-template-columns:1fr}
+.homes .page-intro{padding:clamp(24px,4vw,65px) 5vw}
+.homes .page-hero figure{height:clamp(260px,35vw,550px)}
+.homes .detail-card{border-width:1px}
+.homes .gallery-grid{gap:1px;background:#53695a;border:1px solid #53695a}
+.homes .gallery-item{border:0}
+@media(prefers-reduced-motion:no-preference){
+ .academy.motion-ready .tiles.seen .tile{animation:card-arrive 400ms var(--ease-out) both}
+ .academy.motion-ready .tiles.seen .tile:nth-child(2){animation-delay:60ms}
+ .academy.motion-ready .tiles.seen .tile:nth-child(3){animation-delay:120ms}
+ @keyframes card-arrive{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+}
+@media(max-width:900px){
+ .academy .page-hero figure{margin:0 24px 24px}
+ .hotel .gallery-grid,.jewels .page-hero{grid-template-columns:1fr;direction:ltr}
+ .hotel .page-hero figure{height:100%}
+}
