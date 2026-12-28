@@ -11,7 +11,7 @@
  const chevron='<svg class="picker-chevron" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m5 8 5 5 5-5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
  const check='<svg class="picker-check" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m4.5 10.5 3.8 4 7.6-8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
  const sheet=document.createElement('dialog');sheet.className='picker-sheet';sheet.setAttribute('aria-labelledby','picker-sheet-title');sheet.setAttribute('aria-modal','true');sheet.id='picker-sheet';
- sheet.innerHTML='<header class="picker-sheet-header"><div><span class="picker-kicker">Choose one</span><h2 class="picker-title" id="picker-sheet-title"></h2></div><button class="picker-close" type="button" aria-label="Close choices"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke-linecap="round"/></svg></button></header><div class="picker-list" role="listbox" aria-labelledby="picker-sheet-title"></div>';
+ sheet.innerHTML='<header class="picker-sheet-header"><div><h2 class="picker-title" id="picker-sheet-title"></h2></div><button class="picker-close" type="button" aria-label="Close choices"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke-linecap="round"/></svg></button></header><div class="picker-list" role="listbox" aria-labelledby="picker-sheet-title"></div>';
  document.body.append(sheet);
  const list=sheet.querySelector('.picker-list'),title=sheet.querySelector('.picker-title'),items=[];
  let active=null,restore=null,typeText='',typeTimer;

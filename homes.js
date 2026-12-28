@@ -36,7 +36,7 @@ function refreshSaved() {
 function toggleSaved(id){if(!prop(id))return;if(saved.has(id))saved.delete(id);else saved.add(id);safelyStore(savedKey,[...saved]);refreshSaved();if(shortlist.open)renderSaved()}
 function card(item){
  const ph=photos[item.photo];
- return '<article class="property-card"><div class="property-photo-wrap"><button class="save-button" data-save="'+item.id+'" type="button" aria-pressed="'+saved.has(item.id)+'" aria-label="'+(saved.has(item.id)?'Remove ':'Save ')+item.name+'">'+HEART+'</button><button type="button" class="property-image" data-detail="'+item.id+'" aria-label="View '+item.name+'"><img src="'+ph.src+'" alt="'+ph.alt+'" width="800" height="552" loading="lazy"><span class="property-label">'+capital(item.type)+' · Study</span></button></div><div class="card-info"><div class="card-main"><h3>'+item.name+'</h3><strong>'+item.priceText+'</strong></div><p class="card-meta">'+item.neighborhood+' · '+item.beds+' bedrooms · '+item.areaText+'</p><div class="card-line"><button type="button" data-detail="'+item.id+'">Explore residence →</button><span>Sample price</span></div></div></article>';
+ return '<article class="property-card"><div class="property-photo-wrap"><button class="save-button" data-save="'+item.id+'" type="button" aria-pressed="'+saved.has(item.id)+'" aria-label="'+(saved.has(item.id)?'Remove ':'Save ')+item.name+'">'+HEART+'</button><button type="button" class="property-image" data-detail="'+item.id+'" aria-label="View '+item.name+'"><img src="'+ph.src+'" alt="'+ph.alt+'" width="800" height="552" loading="lazy"></button></div><div class="card-info"><div class="card-main"><h3>'+item.name+'</h3><strong>'+item.priceText+'</strong></div><p class="card-meta">'+capital(item.type)+' · '+item.neighborhood+' · '+item.beds+' bedrooms · '+item.areaText+'</p><div class="card-line"><button type="button" data-detail="'+item.id+'">Explore residence →</button><span>Sample price</span></div></div></article>';
 }
 const featured=byId('featured-grid'),listings=byId('listing-grid');
 if(featured)featured.innerHTML=properties.slice(0,3).map(card).join('');
@@ -66,7 +66,7 @@ function heroShow(n){if(!heroImage)return;
  const apply=()=>{heroImage.src=ph.src;heroImage.alt=ph.alt;heroImage.classList.remove('swap')};
  if(matchMedia('(prefers-reduced-motion: reduce)').matches)apply();else heroSwapTimer=setTimeout(apply,150);
  byId('hero-title').textContent=item.name;
- byId('hero-kicker').textContent='STUDY NO. '+String(heroIndex+1).padStart(2,'0')+' · '+item.neighborhood.toUpperCase();
+ byId('hero-kicker').textContent=item.neighborhood;
  byId('hero-page').textContent=String(heroIndex+1).padStart(2,'0')+' / 04';
 }
 byId('hero-prev')?.addEventListener('click',()=>heroShow(heroIndex-1));

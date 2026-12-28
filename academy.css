@@ -17,3 +17,13 @@
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 @media(max-width:760px){.inner-intro{grid-template-columns:minmax(0,1fr)}.inner-intro>div{min-width:0}.inner-intro h1{overflow-wrap:anywhere}}
 @media(max-width:360px){.inner-intro h1{font-size:2.6rem}}
+
+/* Clear headings and real learning information replace ornamental workbook stamps. */
+.hero-copy h1{margin-top:0}
+.hero-visual{padding:0}
+.photo-paper{padding:0;transform:none;box-shadow:none;border:0;background:transparent}
+.hero-photo{display:block;width:100%;object-fit:cover}
+.section-heading{grid-template-columns:1fr;gap:0;max-width:850px}
+.section-heading>div{min-width:0}
+.programme-top{margin-bottom:16px}
+@media(max-width:720px){.hero-visual{padding:0;max-width:none}.photo-paper{padding:0;box-shadow:none}.section-heading{margin-bottom:24px}}

@@ -6,3 +6,7 @@
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 
 .arrow-icon{display:inline-block;vertical-align:middle;flex:none;width:1em;height:1em;stroke:currentColor}
+
+/* A project thumbnail is itself the invitation; no sticker or fake index is needed. */
+.hero-grid{padding-top:35px;padding-bottom:38px}
+.project-no{text-transform:none;font-family:inherit;letter-spacing:0;font-size:.85rem}

@@ -201,3 +201,11 @@ dialog::backdrop{background:#18251ec9}
 .day-grid>*{min-width:0}
 .day .switcher button{flex-shrink:0}
 @media(max-width:360px){.day .switcher button{min-width:90px;flex:0 0 auto}}
+
+/* Let the photograph and room specification speak for themselves. */
+.hero-image img{bottom:14px;height:calc(100% - 39px)}
+.hero-image::before{bottom:6px}
+.hero-copy h1{margin-top:0}
+.day figcaption{gap:12px;flex-wrap:wrap}
+[data-day-time]{font-weight:600;font-variant-numeric:tabular-nums;margin-right:10px}
+@media(max-width:760px){.hero-image img{height:calc(100% - 15px)}.hero-image::before{bottom:0}}
