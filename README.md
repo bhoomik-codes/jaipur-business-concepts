@@ -38,3 +38,7 @@ Open `http://localhost:8000/`. GitHub Pages serves the repository's static HTML 
 ## Boundaries
 
 These sites do not represent real businesses, accept payments, submit enquiries or create bookings. Forms generate local previews; stored shortlists stay in the current browser. The industrial workflow and property plans are illustrations, not technical specifications. No personal information is transmitted by the demos. For production, a client would need to approve branding, factual content, inventory/availability, lawful analytics and an actual secure enquiry backend.
+
+### Mobile polish
+
+The site-specific typography uses more generous leading, safer word wrapping and responsive headings to avoid descender collisions on narrow displays. Select controls use a progressively enhanced, theme-matched choice sheet with real form values, keyboard navigation and validation; the native select remains available when JavaScript is disabled. Fieldline Works now takes the navy/blue, white and Inter palette direction from [TRIO Renewable Engineering's public website](https://triorenewableeng.com/) while retaining its independent concept identity and original imagery. It does not represent TRIO or claim affiliation.
