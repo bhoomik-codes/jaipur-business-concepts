@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Fieldline Works, an original industrial web design concept by Bixpurr. Explore a sample equipment catalogue and digital inquiry flow.">
 <title>Fieldline Works • Industrial website concept</title>
-<link rel="stylesheet" href="industrial.css?v=3"><script defer src="industrial.js?v=3"></script>
+<link rel="stylesheet" href="industrial.css?v=4"><script defer src="industrial.js?v=4"></script><script defer src="machine-viewer.js?v=1"></script>
 <link rel="stylesheet" href="picker.css?v=3"><script defer src="picker.js?v=3"></script>
 <link rel="canonical" href="https://bhoomik-codes.github.io/jaipur-business-concepts/industrial.html">
 <meta name="robots" content="index, follow">
@@ -36,25 +36,34 @@
 </section>
 
 <section class="section process" id="process">
-<div class="section-intro"><h2>How the production line works</h2><p>Select any stage to explore the function and information a buyer would need. This is a conceptual illustration, not an engineering specification.</p></div>
+<div class="section-intro"><h2>How the production line works</h2><p>Watch how material moves from intake and preparation through pellet forming and cooling. Each stage is a simplified 3D cutaway, not a manufacturer specification.</p></div>
 <div class="process-panel"><div class="steps" role="tablist" aria-label="Process stages">
-<button role="tab" aria-selected="true" aria-controls="stage-panel" id="step0" data-stage="0"><span>01</span>Prepare</button><button role="tab" aria-selected="false" aria-controls="stage-panel" id="step1" data-stage="1" tabindex="-1"><span>02</span>Process</button><button role="tab" aria-selected="false" aria-controls="stage-panel" id="step2" data-stage="2" tabindex="-1"><span>03</span>Finish</button></div>
-<div class="schematic"><svg viewBox="0 0 760 290" role="img" aria-label="Three abstract connected process stations">
-<defs><pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M22 0H0V22" fill="none" stroke="#829cf0" stroke-opacity=".28" stroke-width="1"/></pattern></defs>
-<rect width="760" height="290" fill="url(#grid)"/>
-<path class="flow" d="M206 149H298M464 149H556" fill="none" stroke="#b6cfff" stroke-width="2" stroke-dasharray="8 8"/>
-<g class="machine active" data-machine="0"><rect x="40" y="60" width="165" height="177" rx="3" fill="#1a2763" stroke="#526ba6"/><path d="M66 87H179L155 127H90Z" fill="none" stroke="currentColor" stroke-width="2"/><rect x="86" y="138" width="74" height="60" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="105" cy="168" r="12" stroke="currentColor" fill="none" stroke-width="2"/><circle cx="141" cy="168" r="12" stroke="currentColor" fill="none" stroke-width="2"/><path d="M60 216H184" stroke="currentColor" stroke-width="2"/></g>
-<g class="machine" data-machine="1"><rect x="298" y="60" width="165" height="177" rx="3" fill="#1a2763" stroke="#526ba6"/><circle cx="380" cy="136" r="48" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="380" cy="136" r="30" fill="none" stroke="currentColor" stroke-width="2"/><path d="M380 106V166M350 136H410M359 115L401 157M401 115L359 157M318 210H444" stroke="currentColor" stroke-width="2"/></g>
-<g class="machine" data-machine="2"><rect x="556" y="60" width="165" height="177" rx="3" fill="#1a2763" stroke="#526ba6"/><path d="M582 96H695V165H582Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M597 103V158M618 103V158M639 103V158M660 103V158M681 103V158M582 185H695V210H582Z" stroke="currentColor" stroke-width="2" fill="none"/></g>
-</svg></div>
-<div class="stage-copy" id="stage-panel" role="tabpanel" aria-labelledby="step0"><span class="mono" id="stage-num">STATION 01 / 03</span><h3 id="stage-title">Prepare the input.</h3><p id="stage-desc">Start by understanding the material and how it will enter the line. A useful product page helps buyers ask about preparation and feeding requirements.</p><a href="#equipment">Explore equipment <span><svg class="arrow-icon" width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M4 14 14 4M6 4h8v8"/></svg></span></a></div></div>
-</section>
+<button role="tab" aria-selected="true" aria-controls="stage-panel" id="step0" data-stage="0">Prepare</button><button role="tab" aria-selected="false" aria-controls="stage-panel" id="step1" data-stage="1" tabindex="-1">Process</button><button role="tab" aria-selected="false" aria-controls="stage-panel" id="step2" data-stage="2" tabindex="-1">Finish</button></div>
+<div id="stage-panel" class="machine-stage" role="tabpanel" aria-labelledby="step0">
+ <div class="machine-media">
+  <div class="machine-viewport" id="machine-viewport">
+   <video id="machine-video" poster="assets/machinery/prepare-poster.webp" muted loop playsinline preload="none" aria-label="Animated biomass intake hopper, feeding rollers and conveyor"></video>
+   <div id="machine-model" class="machine-model" hidden></div>
+  </div>
+  <div class="machine-controls">
+   <button type="button" id="machine-play" aria-label="Play machinery animation" aria-pressed="false">Play animation</button>
+   <button type="button" id="machine-inspect" aria-pressed="false">Inspect 3D model</button>
+  </div>
+  <p id="machine-status" role="status" aria-live="polite" class="machine-status" hidden></p>
+  <noscript><a href="assets/machinery/prepare.mp4">Watch the preparation animation</a></noscript>
+ </div>
+ <div class="stage-copy">
+  <h3 id="stage-title">Feed and prepare the material.</h3>
+  <p id="stage-desc">A receiving hopper directs biomass to rotating feed rollers. The conveyor transfers the material towards the next stage. Material size and moisture preparation depend on the actual feedstock.</p>
+  <a href="#equipment">Explore equipment <span aria-hidden="true">↗</span></a>
+ </div>
+</div></div></section>
 <section class="section equipment" id="equipment"><div class="section-intro"><h2>Explore the equipment</h2><p>Browse clearly-labelled sample categories and shortlist equipment for an enquiry. All categories are illustrative.</p></div>
 <div class="filter" aria-label="Equipment filters"><button data-filter="all" aria-pressed="true">All equipment</button><button data-filter="prepare" aria-pressed="false">Preparation</button><button data-filter="process" aria-pressed="false">Processing</button><button data-filter="finish" aria-pressed="false">Finishing</button></div>
 <div class="equipment-list">
-<article data-category="prepare"><svg viewBox="0 0 110 70" aria-hidden="true"><path d="M15 8H95L80 30H30Z M30 30H80V62H30Z M15 62H95" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="44" cy="45" r="9" fill="none" stroke="currentColor"/><circle cx="66" cy="45" r="9" fill="none" stroke="currentColor"/></svg><div><h3>Material preparation</h3><p>Input handling and feeding equipment.</p></div><button class="outline" data-pick="Material preparation">Add to brief +</button></article>
-<article data-category="process"><svg viewBox="0 0 110 70" aria-hidden="true"><circle cx="55" cy="32" r="26" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="55" cy="32" r="15" fill="none" stroke="currentColor" stroke-width="2"/><path d="M55 17V47M40 32H70M18 65H92" stroke="currentColor" stroke-width="2" fill="none"/></svg><div><h3>Pellet processing</h3><p>Browse processing-stage requirements.</p></div><button class="outline" data-pick="Pellet processing">Add to brief +</button></article>
-<article data-category="finish"><svg viewBox="0 0 110 70" aria-hidden="true"><path d="M16 12H96V53H16Z M26 18V47M44 18V47M62 18V47M80 18V47M10 64H102" fill="none" stroke="currentColor" stroke-width="2"/></svg><div><h3>Finishing & handling</h3><p>Output movement and finishing-stage options.</p></div><button class="outline" data-pick="Finishing & handling">Add to brief +</button></article>
+<article data-category="prepare"><img class="machine-thumb" src="assets/machinery/prepare-poster.webp" alt="3D cutaway of biomass hopper and conveyor" width="756" height="476" loading="lazy" decoding="async"><div><h3>Material preparation</h3><p>Input handling and feeding equipment.</p></div><div class="equipment-actions"><button type="button" class="watch-machine" data-watch="prepare">See in motion</button><button class="outline" data-pick="Material preparation">Add to brief +</button></div></article>
+<article data-category="process"><img class="machine-thumb" src="assets/machinery/process-poster.webp" alt="3D cutaway of a ring-die pellet mill" width="756" height="476" loading="lazy" decoding="async"><div><h3>Pellet processing</h3><p>Browse processing-stage requirements.</p></div><div class="equipment-actions"><button type="button" class="watch-machine" data-watch="process">See in motion</button><button class="outline" data-pick="Pellet processing">Add to brief +</button></div></article>
+<article data-category="finish"><img class="machine-thumb" src="assets/machinery/finish-poster.webp" alt="3D cutaway of a cooler, screen and conveyor" width="756" height="476" loading="lazy" decoding="async"><div><h3>Finishing & handling</h3><p>Output movement and finishing-stage options.</p></div><div class="equipment-actions"><button type="button" class="watch-machine" data-watch="finish">See in motion</button><button class="outline" data-pick="Finishing & handling">Add to brief +</button></div></article>
 </div></section>
 <section class="inquiry" id="inquiry"><div class="inquiry-inner"><div><h2>Prepare a project brief</h2><p>A structured project brief saves unnecessary back-and-forth. Try the form using sample information; nothing leaves your browser.</p><div class="shortlist"><span class="mono">SELECTED EQUIPMENT</span><div id="selected" role="status">No equipment selected yet.</div></div></div>
 <form id="brief"><label>Project type<select id="kind"><option>Exploring a new line</option><option>Upgrade / expansion</option><option>Replacement equipment</option><option>Service / maintenance</option></select></label><label>Material or application<input id="material" placeholder="e.g. agricultural residue" maxlength="100" required></label><label>Project location<input id="location" placeholder="City / region" maxlength="100" required></label><label>What should the supplier know?<textarea id="details" rows="3" placeholder="Timeline, desired output, existing equipment…" maxlength="500"></textarea></label><button class="cta" type="submit">Preview project brief <span><svg class="arrow-icon" width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M4 14 14 4M6 4h8v8"/></svg></span></button><p class="tiny">Demonstration only. No quote, booking or submission is made.</p></form></div>

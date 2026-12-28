@@ -118,3 +118,33 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .equipment-list article svg{border-radius:0;background:#f0f4fa}
 .hero-actions .cta,.hero-secondary{border-radius:4px;box-shadow:none}
 @media(max-width:670px){.hero-shell{padding-top:35px;gap:28px}.hero-visual .hero-photo{aspect-ratio:1.45;min-height:0}.section-intro p{margin-top:12px}.hero-inner h1{margin-top:0}}
+
+/* One actual 3D render per stage, with video as the lightweight default and an optional orbit view. */
+.process-panel{display:block;border-radius:5px;overflow:hidden}
+.process-panel .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid #435689}
+.process-panel .steps button{min-height:52px;border:0;border-right:1px solid #435689;padding:13px 8px;text-align:center;font-size:1rem;justify-content:center}
+.process-panel .steps button:last-child{border-right:0}
+.machine-stage{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(245px,.8fr);align-items:stretch}
+.machine-media{min-width:0;background:#e0e5e9;display:flex;flex-direction:column}
+.machine-viewport{position:relative;aspect-ratio:756/476;width:100%;background:#bfc5ca;overflow:hidden;display:block}
+.machine-viewport video,.machine-model{width:100%;height:100%;display:block;object-fit:contain;background:#d8dde1}
+.machine-model[hidden],.machine-viewport video[hidden]{display:none}
+.machine-model model-viewer{width:100%;height:100%;min-height:0;display:block;background:#e3e8ee}
+.machine-controls{display:flex;gap:10px;padding:12px 14px;background:#e5ebf3;flex-wrap:wrap}
+.machine-controls button{appearance:none;background:#fff;border:1px solid #9aaac3;color:#172451;min-height:44px;padding:9px 12px;border-radius:4px;font-family:"Industrial Inter",sans-serif;font-weight:600;font-size:.85rem;cursor:pointer}
+.machine-controls button[aria-pressed=true]{color:#fff;background:#19295c;border-color:#19295c}
+.machine-controls button:focus-visible,.watch-machine:focus-visible{outline:3px solid #396ce6;outline-offset:3px}
+.machine-status{background:#e5ebf3;color:#24375e;font-size:.82rem;margin:0;padding:0 15px 12px}
+.machine-status[hidden]{display:none}
+.machine-stage .stage-copy{grid-column:auto;border-top:0;border-left:1px solid #435689;display:flex;flex-direction:column;justify-content:center;padding:30px}
+.machine-stage .stage-copy h3{margin:0 0 18px}
+.machine-stage .stage-copy p{line-height:1.65}
+.equipment-list article{padding:16px;gap:15px}
+.equipment-list .machine-thumb{display:block;width:100%;height:auto;aspect-ratio:756/476;object-fit:contain;border:1px solid #d3deea;background:#d9dfe7}
+.equipment-list .equipment-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;width:100%}
+.equipment-actions button{min-height:44px}
+.equipment-actions .watch-machine{color:#1e4cb7;background:none;border:0;padding:8px 0;text-decoration:underline;text-underline-offset:4px;font-weight:600;font-size:.85rem;cursor:pointer}
+@media(max-width:850px){.machine-stage{grid-template-columns:1fr}.machine-stage .stage-copy{border-left:0;border-top:1px solid #435689;padding:25px 20px}.machine-viewport{aspect-ratio:756/476}.machine-controls{padding:10px}.equipment-list article{padding:12px}}
+@media(max-width:380px){.machine-controls button{font-size:.78rem;padding:8px 10px}.process-panel .steps button{font-size:.9rem}}
+.process-panel .steps{grid-template-rows:auto;grid-row:auto;border-right:0;align-items:stretch}
+.process-panel .steps button{align-items:center}
