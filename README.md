@@ -1,0 +1,40 @@
+# Bixpurr Studio — Selected Web Concepts
+
+A set of independent fictional business website concepts for Jaipur, built as static, no-install websites. Four prior designs were replaced in place; the fifth is a new industrial B2B demonstration. All existing page URLs are retained.
+
+**Live:** https://bhoomik-codes.github.io/jaipur-business-concepts/
+
+| Concept | Entry point | Principal interaction |
+|---|---|---|
+| Aravali Learning | academy.html | Personalised study path, practice question, counselling preview |
+| Pink Courtyard | hotel.html | Stay date/guest estimate, itinerary and room exploration |
+| Meher Jewels | jewels.html | Collection filter, product quick view, saved collection, consultation preview |
+| Amber Estates | homes.html | Filtered property discovery, shortlist, floor-plan dossiers and viewing brief |
+| Fieldline Works | industrial.html | Interactive material journey, equipment shortlist and project brief preview |
+
+## Design
+
+Each microsite has its own design and CSS/JS; they do not use a common page template or runtime framework. Bixpurr Studio's portfolio index links to all five. Views are mobile-first and use keyboard-friendly navigation, native form controls and dialog behaviours, reduced motion, locally hosted fonts and optimised media.
+
+Inspiration was researched from:
+- [Siteinspire education](https://www.siteinspire.com/websites/category/education), [Khan Academy learner navigation](https://www.khanacademy.org/resources/students/resources-for-students/a/getting-started-with-khan-academy), and [Brilliant](https://brilliant.org/) — approachable educational interaction and hierarchy.
+- [Siteinspire hotel and venues](https://www.siteinspire.com/websites/category/hotels-and-venues), [Siteinspire travel](https://www.siteinspire.com/websites/category/travel), and [The Johri Jaipur](https://www.thejohrijaipur.com/about/) — place-led boutique hospitality storytelling.
+- [The Modern House](https://themodernhouse.com/) and [Siteinspire property](https://www.siteinspire.com/websites/category/property) — architecture-led editorial design and practical discovery.
+- [OBERIG case study](https://www.annapolishchuk.com/oberig), [Mejuri collection](https://mejuri.com/collections/shop-all), and [CaratLane collections](https://www.caratlane.com/page/collections) — editorial luxury and usable collection browsing.
+- [Awwwards](https://www.awwwards.com/) and [Land-book](https://land-book.com/) — portfolio and landing-page art direction.
+
+These are design references, not cloned templates or copied source code. Locally hosted OFL fonts include their license files. The original repository's existing photographs are reused as illustrative concept assets and optimized to WebP; newly generated concept imagery shows fictional places, objects and machinery. No claim is made that any image shows a real client business.
+
+## Run locally
+
+From this directory:
+
+```sh
+python -m http.server 8000
+```
+
+Open `http://localhost:8000/`. GitHub Pages serves the repository's static HTML and assets, no build step required.
+
+## Boundaries
+
+These sites do not represent real businesses, accept payments, submit enquiries or create bookings. Forms generate local previews; stored shortlists stay in the current browser. The industrial workflow and property plans are illustrations, not technical specifications. No personal information is transmitted by the demos. For production, a client would need to approve branding, factual content, inventory/availability, lawful analytics and an actual secure enquiry backend.

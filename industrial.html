@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Fieldline Works, an original industrial web design concept by Bixpurr. Explore a sample equipment catalogue and digital inquiry flow.">
+<title>Fieldline Works • Industrial website concept</title>
+<link rel="stylesheet" href="industrial.css"><script defer src="industrial.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="header">
+<a href="industrial.html" class="mark" aria-label="Fieldline Works home"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 45V3H43V12H13V20H36V29H13V45ZM22 45V37H43V45Z" fill="currentColor"/></svg><span>FIELDLINE<br><small>WORKS.</small></span></a>
+<button class="menu" aria-expanded="false" aria-controls="nav">Menu <span>+</span></button>
+<nav id="nav" aria-label="Main navigation"><a href="#process">The process</a><a href="#equipment">Equipment</a><a href="#inquiry">Project brief</a><a href="index.html" class="concept-link">All concepts</a></nav>
+<a class="cta top-cta" href="#inquiry">Plan your project <span><svg class="arrow-icon" width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M4 14 14 4M6 4h8v8"/></svg></span></a>
+</header>
+<main id="main">
+<section class="hero">
+<div class="hero-photo" role="img" aria-label="Illustrative biomass equipment in a clean industrial facility"></div>
+<div class="hero-inner"><p class="overline"><span class="signal"></span> INDUSTRIAL WEB CONCEPT · JAIPUR</p>
+<h1>From residue<br>to <em>resource.</em></h1>
+<p class="hero-body">A clearer way to discover processing equipment, understand the production journey and prepare a project enquiry.</p>
+<a class="cta" href="#process">Explore the process <span>↓</span></a></div>
+<div class="hero-note"><span>01 / THE FACTORY FLOOR</span><span>Illustrative concept imagery</span></div>
+</section>
+<section class="strip"><span>PREPARATION</span><i></i><span>PROCESSING</span><i></i><span>FINISHING</span><i></i><span>SUPPORT</span></section>
+<section class="section process" id="process">
+<div class="section-intro"><span class="mono">01 / MATERIAL JOURNEY</span><h2>See the whole line.<br>One step at a time.</h2><p>Select any stage to explore the function and information a buyer would need. This is a conceptual illustration, not an engineering specification.</p></div>
+<div class="process-panel"><div class="steps" role="tablist" aria-label="Process stages">
+<button role="tab" aria-selected="true" aria-controls="stage-panel" id="step0" data-stage="0"><span>01</span>Prepare</button><button role="tab" aria-selected="false" aria-controls="stage-panel" id="step1" data-stage="1" tabindex="-1"><span>02</span>Process</button><button role="tab" aria-selected="false" aria-controls="stage-panel" id="step2" data-stage="2" tabindex="-1"><span>03</span>Finish</button></div>
+<div class="schematic"><svg viewBox="0 0 760 290" role="img" aria-label="Three abstract connected process stations">
+<defs><pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M22 0H0V22" fill="none" stroke="#466252" stroke-opacity=".28" stroke-width="1"/></pattern></defs>
+<rect width="760" height="290" fill="url(#grid)"/>
+<path class="flow" d="M206 149H298M464 149H556" fill="none" stroke="#d6dfc6" stroke-width="2" stroke-dasharray="8 8"/>
+<g class="machine active" data-machine="0"><rect x="40" y="60" width="165" height="177" rx="3" fill="#1a3328" stroke="#688471"/><path d="M66 87H179L155 127H90Z" fill="none" stroke="currentColor" stroke-width="2"/><rect x="86" y="138" width="74" height="60" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="105" cy="168" r="12" stroke="currentColor" fill="none" stroke-width="2"/><circle cx="141" cy="168" r="12" stroke="currentColor" fill="none" stroke-width="2"/><path d="M60 216H184" stroke="currentColor" stroke-width="2"/></g>
+<g class="machine" data-machine="1"><rect x="298" y="60" width="165" height="177" rx="3" fill="#1a3328" stroke="#688471"/><circle cx="380" cy="136" r="48" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="380" cy="136" r="30" fill="none" stroke="currentColor" stroke-width="2"/><path d="M380 106V166M350 136H410M359 115L401 157M401 115L359 157M318 210H444" stroke="currentColor" stroke-width="2"/></g>
+<g class="machine" data-machine="2"><rect x="556" y="60" width="165" height="177" rx="3" fill="#1a3328" stroke="#688471"/><path d="M582 96H695V165H582Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M597 103V158M618 103V158M639 103V158M660 103V158M681 103V158M582 185H695V210H582Z" stroke="currentColor" stroke-width="2" fill="none"/></g>
+</svg></div>
+<div class="stage-copy" id="stage-panel" role="tabpanel" aria-labelledby="step0"><span class="mono" id="stage-num">STATION 01 / 03</span><h3 id="stage-title">Prepare the input.</h3><p id="stage-desc">Start by understanding the material and how it will enter the line. A useful product page helps buyers ask about preparation and feeding requirements.</p><a href="#equipment">Explore equipment <span><svg class="arrow-icon" width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M4 14 14 4M6 4h8v8"/></svg></span></a></div></div>
+</section>
+<section class="section equipment" id="equipment"><div class="section-intro"><span class="mono">02 / EQUIPMENT CATALOGUE</span><h2>Find the right<br>starting point.</h2><p>Browse clearly-labelled sample categories and shortlist equipment for an enquiry. All categories are illustrative.</p></div>
+<div class="filter" aria-label="Equipment filters"><button data-filter="all" aria-pressed="true">All equipment</button><button data-filter="prepare" aria-pressed="false">Preparation</button><button data-filter="process" aria-pressed="false">Processing</button><button data-filter="finish" aria-pressed="false">Finishing</button></div>
+<div class="equipment-list">
+<article data-category="prepare"><span class="mono">FL / 01</span><svg viewBox="0 0 110 70" aria-hidden="true"><path d="M15 8H95L80 30H30Z M30 30H80V62H30Z M15 62H95" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="44" cy="45" r="9" fill="none" stroke="currentColor"/><circle cx="66" cy="45" r="9" fill="none" stroke="currentColor"/></svg><div><h3>Material preparation</h3><p>Input handling and feeding equipment.</p></div><button class="outline" data-pick="Material preparation">Add to brief +</button></article>
+<article data-category="process"><span class="mono">FL / 02</span><svg viewBox="0 0 110 70" aria-hidden="true"><circle cx="55" cy="32" r="26" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="55" cy="32" r="15" fill="none" stroke="currentColor" stroke-width="2"/><path d="M55 17V47M40 32H70M18 65H92" stroke="currentColor" stroke-width="2" fill="none"/></svg><div><h3>Pellet processing</h3><p>Browse processing-stage requirements.</p></div><button class="outline" data-pick="Pellet processing">Add to brief +</button></article>
+<article data-category="finish"><span class="mono">FL / 03</span><svg viewBox="0 0 110 70" aria-hidden="true"><path d="M16 12H96V53H16Z M26 18V47M44 18V47M62 18V47M80 18V47M10 64H102" fill="none" stroke="currentColor" stroke-width="2"/></svg><div><h3>Finishing & handling</h3><p>Output movement and finishing-stage options.</p></div><button class="outline" data-pick="Finishing & handling">Add to brief +</button></article>
+</div></section>
+<section class="inquiry" id="inquiry"><div class="inquiry-inner"><div><span class="mono">03 / INQUIRY BUILDER</span><h2>Better questions.<br>Better conversations.</h2><p>A structured project brief saves unnecessary back-and-forth. Try the form using sample information; nothing leaves your browser.</p><div class="shortlist"><span class="mono">SELECTED EQUIPMENT</span><div id="selected" role="status">No equipment selected yet.</div></div></div>
+<form id="brief"><label>Project type<select id="kind"><option>Exploring a new line</option><option>Upgrade / expansion</option><option>Replacement equipment</option><option>Service / maintenance</option></select></label><label>Material or application<input id="material" placeholder="e.g. agricultural residue" maxlength="100" required></label><label>Project location<input id="location" placeholder="City / region" maxlength="100" required></label><label>What should the supplier know?<textarea id="details" rows="3" placeholder="Timeline, desired output, existing equipment…" maxlength="500"></textarea></label><button class="cta" type="submit">Preview project brief <span><svg class="arrow-icon" width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M4 14 14 4M6 4h8v8"/></svg></span></button><p class="tiny">Demonstration only. No quote, booking or submission is made.</p></form></div>
+<div class="brief-preview" hidden id="preview"><header><h3>Your sample brief</h3><button class="outline dark-outline" id="copy" type="button">Copy brief</button></header><pre id="summary" aria-live="polite"></pre><p id="copy-status" role="status"></p></div></section>
+</main>
+<footer><a class="mark" href="index.html"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 45V3H43V12H13V20H36V29H13V45ZM22 45V37H43V45Z" fill="currentColor"/></svg><span>FIELDLINE<br><small>WORKS.</small></span></a><p>Fieldline Works is an original fictional web concept, not a real equipment manufacturer. Photography and diagrams are illustrative.</p><a href="index.html">All concepts <svg class="arrow-icon" width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M4 14 14 4M6 4h8v8"/></svg></a></footer>
+</body></html>
