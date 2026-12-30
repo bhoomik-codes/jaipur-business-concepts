@@ -22,8 +22,8 @@
   const a=$('[name=arrival]',f), b=$('[name=departure]',f);if(!a||!b)return;
   const today=iso(new Date());a.min=today;
   if(!a.value||a.value<today)a.value=later(today,1);
-  const sync=()=>{b.min=later(a.value,1);if(!b.value||b.value<b.min)b.value=b.min;};
-  sync();a.addEventListener('change',sync);
+  const sync=()=>{b.setCustomValidity('');if(!a.value)return;b.min=later(a.value,1);if(!b.value||b.value<b.min)b.value=b.min;};
+  sync();a.addEventListener('change',sync);b.addEventListener('input',()=>b.setCustomValidity(''));
  };
  const params=new URLSearchParams(location.search);
  const stayDialog=$('#stay-dialog');
@@ -61,6 +61,18 @@
    if(el&&val&&((key==='arrival'||key==='departure')?/^\d{4}-\d{2}-\d{2}$/.test(val):Array.from(el.options||[]).some(o=>o.value===val)))el.value=val;
   }
   dates(form);
+  const estimate=()=>{
+   const d=new FormData(form),room=rooms.find(r=>r.key===d.get('room')),guests=Number(d.get('guests'));
+   const n=Math.round((parse(d.get('departure'))-parse(d.get('arrival')))/86400000);
+   const title=$('[data-estimate]',form),note=$('[data-estimate-note]',form),select=$('[name=room]',form);
+   const mismatch=room&&guests>room.max;
+   select.setCustomValidity(mismatch?'This room sleeps up to '+room.max+' guests. Choose a larger room.':'');
+   if(!title||!note)return;
+   if(mismatch){title.textContent='Choose a larger room';note.textContent=room.name+' accommodates up to '+room.max+' guests.'}
+   else if(room&&n>0){title.textContent=money(room.rate*n);note.textContent=n+' '+(n===1?'night':'nights')+' × '+money(room.rate)+' · illustrative total'}
+   else {title.textContent='Choose your room';note.textContent='Illustrative rates only; no payment or reservation.'}
+  };
+  form.addEventListener('input',estimate);form.addEventListener('change',estimate);estimate();
   form.addEventListener('submit',e=>{
    e.preventDefault();if(!form.reportValidity())return;
    const d=new FormData(form), room=rooms.find(r=>r.key===d.get('room'));

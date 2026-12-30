@@ -39,7 +39,7 @@ function card(item){
  return '<article class="property-card"><div class="property-photo-wrap"><button class="save-button" data-save="'+item.id+'" type="button" aria-pressed="'+saved.has(item.id)+'" aria-label="'+(saved.has(item.id)?'Remove ':'Save ')+item.name+'">'+HEART+'</button><button type="button" class="property-image" data-detail="'+item.id+'" aria-label="View '+item.name+'"><img src="'+ph.src+'" alt="'+ph.alt+'" width="800" height="552" loading="lazy"></button></div><div class="card-info"><div class="card-main"><h3>'+item.name+'</h3><strong>'+item.priceText+'</strong></div><p class="card-meta">'+capital(item.type)+' · '+item.neighborhood+' · '+item.beds+' bedrooms · '+item.areaText+'</p><div class="card-line"><button type="button" data-detail="'+item.id+'">Explore residence →</button><span>Sample price</span></div></div></article>';
 }
 const featured=byId('featured-grid'),listings=byId('listing-grid');
-if(featured)featured.innerHTML=properties.slice(0,3).map(card).join('');
+if(featured)featured.innerHTML=properties.map(card).join('');
 const filter=byId('filter-form');
 function filterResults(updateURL=false){
  if(!listings)return;
@@ -79,11 +79,11 @@ function floorPlan(layout) {
   duplex:[[18,20,112,74,'LOUNGE'],[142,20,48,74,'STAIR'],[18,107,69,58,'KITCHEN'],[99,107,91,58,'BEDROOM'],[18,175,172,22,'BALCONY']]
  };
  const room=zones[layout];
- return '<svg viewBox="0 0 208 216" role="img" aria-label="Illustrative zoning plan for a '+layout+'; not to scale"><rect x="9" y="11" width="190" height="195" fill="#f9f7f0" stroke="#182b23" stroke-width="1.2"/>'+room.map(([x,y,w,h,label])=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+(/COURT|TERRACE|BALCONY/.test(label)?'#ced7c5':'#e6dac3')+'" stroke="#596b5d" stroke-width="1.3"/><text x="'+(x+w/2)+'" y="'+(y+h/2+2)+'" text-anchor="middle" fill="#182b23" font-size="7.7" font-family="Arial, sans-serif" font-weight="bold">'+label+'</text>').join('')+'<path d="M0 108h6M202 108h6" stroke="#9a542f"/><text x="104" y="214" text-anchor="middle" fill="#586157" font-size="7">ILLUSTRATIVE · NOT TO SCALE</text></svg>';
+ return '<svg viewBox="0 0 208 216" role="img" aria-label="Illustrative zoning plan for a '+layout+'; not to scale"><rect x="9" y="11" width="190" height="195" fill="#f9f7f0" stroke="#182b23" stroke-width="1.2"/>'+room.map(([x,y,w,h,label],idx)=>'<rect data-room-shape="'+idx+'" x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+(/COURT|TERRACE|BALCONY/.test(label)?'#ced7c5':'#e6dac3')+'" stroke="#596b5d" stroke-width="1.3"/><text x="'+(x+w/2)+'" y="'+(y+h/2+2)+'" text-anchor="middle" fill="#182b23" font-size="7.7" font-family="Arial, sans-serif" font-weight="bold">'+label+'</text>').join('')+'<path d="M0 108h6M202 108h6" stroke="#9a542f"/><text x="104" y="214" text-anchor="middle" fill="#586157" font-size="7">ILLUSTRATIVE · NOT TO SCALE</text></svg><div class="plan-zones" aria-label="Select a conceptual zone">'+room.map((z,i)=>'<button type="button" data-zone="'+i+'" aria-pressed="false">'+z[4]+'</button>').join('')+'</div>';
 }
 function openDetails(id){
  const item=prop(id);if(!item)return;
- byId('detail-body').innerHTML='<img class="detail-image" src="'+photos[item.photo].src+'" alt="'+photos[item.photo].alt+'"><div class="detail-copy"><p class="overline">'+item.neighborhood+' · '+capital(item.type)+' · fictional study</p><h2 id="detail-name">'+item.name+'</h2><p>'+item.note+'</p><div class="detail-meta"><div><span>Sample price</span><b>'+item.priceText+'</b></div><div><span>Bedrooms</span><b>'+item.beds+'</b></div><div><span>Illustrative area</span><b>'+item.areaText+'</b></div></div><div class="detail-plan">'+floorPlan(item.plan)+'<div><h3>Explore the layout.</h3><p>'+item.feature+' This sketch is conceptual, not a property floor plan.</p></div></div><div class="detail-actions"><button class="button secondary detail-save" type="button" data-save="'+item.id+'">'+(saved.has(id)?'Remove from shortlist':'Save to shortlist')+'</button><a class="button primary" href="homes-contact.html?residence='+item.id+'">Prepare viewing brief →</a></div></div>';
+ byId('detail-body').innerHTML='<img class="detail-image" src="'+photos[item.photo].src+'" alt="'+photos[item.photo].alt+'"><div class="detail-copy"><p class="overline">'+item.neighborhood+' · '+capital(item.type)+' · fictional study</p><h2 id="detail-name">'+item.name+'</h2><p>'+item.note+'</p><div class="detail-meta"><div><span>Sample price</span><b>'+item.priceText+'</b></div><div><span>Bedrooms</span><b>'+item.beds+'</b></div><div><span>Illustrative area</span><b>'+item.areaText+'</b></div></div><div class="detail-plan"><div class="plan-canvas">'+floorPlan(item.plan)+'</div><div><h3>Explore the layout.</h3><p>'+item.feature+' This sketch is conceptual, not a property floor plan.</p><p class="plan-selection" aria-live="polite">Select a zone to inspect the diagram.</p></div></div><div class="detail-actions"><button class="button secondary detail-save" type="button" data-save="'+item.id+'">'+(saved.has(id)?'Remove from shortlist':'Save to shortlist')+'</button><a class="button primary" href="homes-contact.html?residence='+item.id+'">Prepare viewing brief →</a></div></div>';
  refreshSaved();dialog.showModal();
 }
 function renderSaved(){
@@ -101,6 +101,13 @@ const journal=['house','homes','architecture','villa'],journalCaptions=['01 / St
 function galleryShow(n){galleryIndex=(n+journal.length)%journal.length;const ph=photos[journal[galleryIndex]];byId('viewer-img').src=ph.src;byId('viewer-img').alt=ph.alt;byId('viewer-caption').textContent=journalCaptions[galleryIndex]}
 viewer.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();galleryShow(galleryIndex+(e.key==='ArrowRight'?1:-1))}});
 document.addEventListener('click',e=>{
+ const zone=e.target.closest('[data-zone]');if(zone){
+  const plan=zone.closest('.detail-plan'),i=zone.dataset.zone;
+  plan.querySelectorAll('[data-zone]').forEach(b=>b.setAttribute('aria-pressed',String(b===zone)));
+  plan.querySelectorAll('[data-room-shape]').forEach(r=>r.classList.toggle('zone-active',r.dataset.roomShape===i));
+  plan.querySelector('.plan-selection').textContent='Selected zone: '+zone.textContent.toLowerCase()+'. Diagram is illustrative, not to scale.';
+  return;
+ }
  const close=e.target.closest('[data-close]');if(close){close.closest('dialog')?.close();return}
  const save=e.target.closest('[data-save]');if(save){toggleSaved(save.dataset.save);return}
  const details=e.target.closest('[data-detail]');if(details){openDetails(details.dataset.detail);return}
