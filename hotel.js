@@ -86,18 +86,50 @@
    {title:'A long, unhurried afternoon.',desc:'Make time for Jaipur’s craft traditions: hand-block printed textiles, painted details and the pleasure of returning to a quiet room for a pause.',image:'assets/hotel-suite.webp',alt:'A quiet heritage suite with hand-crafted details',caption:'The art of taking a pause',time:'14:00'},
    {title:'Golden hour, then home.',desc:'Watch the evening light shift over the city, before settling into a warmly lit suite. A memory to bring back, not an itinerary to rush through.',image:'assets/hotel-evening.webp',alt:'A lamp-lit terrace at twilight',caption:'The city when the light turns gold',time:'19:00'}
   ];
+  const switcher=$('.switcher',module), image=$('[data-day-image]',module), frame=$('.day-image-frame',module), position=$('[data-day-position]',module);
+  let active=0, revision=0, motion=[], outgoing=null, gesture=null;
+  const prefersReduced=()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const preload=days.map(day=>{const img=new Image();img.src=day.image;return img});
+  const clearMotion=()=>{motion.forEach(a=>a.cancel());motion=[];outgoing?.remove();outgoing=null};
+  const animate=(el,keyframes,options)=>{if(el?.animate){const a=el.animate(keyframes,options);motion.push(a);return a}return null};
+  if(switcher){switcher.classList.add('sliding');switcher.style.setProperty('--day-index','0')}
   const select=(index,focus=false)=>{
-   const day=days[index];
+   if(index===active){if(focus)tabs[index].focus();return}
+   const day=days[index], direction=index>active?1:-1, generation=++revision, oldSrc=image.currentSrc||image.src;
+   const moving=!prefersReduced()&&!!frame&&typeof image.animate==='function';
+   clearMotion();
+   active=index;
+   switcher?.style.setProperty('--day-index',String(index));
    tabs.forEach((t,i)=>{t.setAttribute('aria-selected',String(i===index));t.tabIndex=i===index?0:-1});
    panel.setAttribute('aria-labelledby',tabs[index].id);
    $('[data-day-title]',panel).textContent=day.title;
    $('[data-day-description]',panel).textContent=day.desc;
-   $('[data-day-image]',module).src=day.image;
-   $('[data-day-image]',module).alt=day.alt;
    $('[data-day-caption]',module).textContent=day.caption;
    $('[data-day-time]',module).textContent=day.time;
+   if(position)position.textContent=String(index+1).padStart(2,'0')+' / '+String(days.length).padStart(2,'0');
+   if(moving){
+    animate(panel,[{opacity:.25,transform:'translateX('+(direction*14)+'px)'},{opacity:1,transform:'translateX(0)'}],{duration:360,easing:'cubic-bezier(.2,.7,.3,1)'});
+   }
+   const show=()=>{
+    if(generation!==revision)return;
+    if(moving&&!prefersReduced()){
+     outgoing=document.createElement('img');outgoing.src=oldSrc;outgoing.alt='';outgoing.setAttribute('aria-hidden','true');outgoing.className='day-outgoing';frame.append(outgoing);
+     image.src=day.image;image.alt=day.alt;
+     const finished=animate(outgoing,[{opacity:1,transform:'translateX(0)'},{opacity:0,transform:'translateX('+(-direction*18)+'px)'}],{duration:570,easing:'cubic-bezier(.22,.61,.36,1)'});
+     animate(image,[{transform:'translateX('+(direction*12)+'px) scale(1.025)'},{transform:'translateX(0) scale(1)'}],{duration:570,easing:'cubic-bezier(.22,.61,.36,1)'});
+     if(finished)finished.finished.then(()=>{if(generation===revision){outgoing?.remove();outgoing=null;motion=[]}}).catch(()=>{});
+    }else{image.src=day.image;image.alt=day.alt}
+   };
+   if(preload[index].complete&&preload[index].naturalWidth)show();else if(preload[index].decode)preload[index].decode().then(show,show);else show();
    if(focus)tabs[index].focus();
   };
+  const previous=()=>select((active+days.length-1)%days.length);
+  const next=()=>select((active+1)%days.length);
+  $('[data-day-prev]',module)?.addEventListener('click',previous);
+  $('[data-day-next]',module)?.addEventListener('click',next);
+  frame?.addEventListener('pointerdown',e=>{if(e.pointerType==='touch')gesture={id:e.pointerId,x:e.clientX,y:e.clientY}});
+  frame?.addEventListener('pointerup',e=>{if(!gesture||gesture.id!==e.pointerId)return;const dx=e.clientX-gesture.x,dy=e.clientY-gesture.y;gesture=null;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.5){dx<0?next():previous()}});
+  frame?.addEventListener('pointercancel',()=>{gesture=null});
   tabs.forEach((t,i)=>{t.addEventListener('click',()=>select(i));t.addEventListener('keydown',e=>{let n;if(e.key==='ArrowLeft')n=(i+tabs.length-1)%tabs.length;if(e.key==='ArrowRight')n=(i+1)%tabs.length;if(e.key==='Home')n=0;if(e.key==='End')n=tabs.length-1;if(n!==undefined){e.preventDefault();select(n,true)}})})
  });
  const gallery=$$('[data-gallery]'), box=$('#hotel-lightbox');

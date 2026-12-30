@@ -357,3 +357,19 @@ dialog{border-color:var(--line)}
 .stay-estimate strong{font:400 36px/1 var(--display)}
 .stay-estimate small{font-size:13px;color:var(--muted)}
 @media(max-width:480px){.room-index a{padding:14px 9px;font-size:22px}.room-index a span{font-size:9px;letter-spacing:.03em}}
+
+/* Dawn-to-dusk: sliding time selector and softly directional photo transitions. */
+.day .switcher.sliding{position:relative;isolation:isolate;--day-index:0}
+.day .switcher.sliding::before{content:"";position:absolute;z-index:-1;top:1px;bottom:1px;left:0;width:calc(100% / 3);background:#e8d7c3;transform:translateX(calc(var(--day-index)*100%));transition:transform .43s cubic-bezier(.22,.61,.36,1);pointer-events:none}
+.day .switcher.sliding button{position:relative;z-index:1;background:transparent;transition:color .3s ease,border-color .3s ease}
+.day .switcher.sliding button[aria-selected=true]{background:transparent;color:#293d32;border-color:#e8d7c3}
+.day .switcher.sliding button:not([aria-selected=true]):hover{color:#fff}
+.day .switcher.sliding button:focus-visible{outline:2px solid #fff;outline-offset:-4px}
+.day-image-frame{position:relative;overflow:hidden;touch-action:pan-y;isolation:isolate;background:#293d32}
+.day-image-frame img{display:block;width:100%;object-fit:cover;transition:none}
+.day-image-frame .day-outgoing{position:absolute;inset:0;width:100%;height:100%;z-index:2;object-fit:cover;pointer-events:none}
+.day-navigation{display:flex;align-items:center;justify-content:flex-end;gap:16px;margin-top:12px;color:#e8d7c3;font-size:11px;letter-spacing:.12em}
+.day-navigation button{display:grid;place-items:center;width:44px;min-height:44px;border:1px solid #8a998d;background:transparent;color:#f4efe5;font-size:21px;line-height:1;cursor:pointer;transition:background .2s,color .2s}
+.day-navigation button:hover,.day-navigation button:focus-visible{background:#e8d7c3;color:#293d32}
+.day-navigation button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.day .switcher.sliding::before,.day .switcher.sliding button,.day-navigation button{transition:none!important}}
