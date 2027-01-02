@@ -20,7 +20,7 @@ try{
   await page.locator('[data-work-filter="consumer"]').click();check(await page.locator('#work .project:visible').count()===3,w+' project category filter');
   await page.locator('[data-work-filter="all"]').click();check(await page.locator('#work .project:visible').count()===5,w+' all projects available');
   await page.locator('[data-service="Business automation"]').click();check(await page.locator('input[name=service][value="Business automation"]').isChecked(),w+' brief selection preserved');
-  check(await page.locator('#apps h3').count()===5,w+' five application examples preserved');
+  check(await page.locator('#apps .app-piece h3').count()===5,w+' five application examples preserved');
   check(await page.locator('#automation .workflow-run-link').count()===4,w+' four actual workflow deep links preserved');
   await page.evaluate(()=>window.scrollTo(0,0));
   await page.locator('#scene-motion').waitFor();
