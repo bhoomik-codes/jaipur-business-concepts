@@ -12,7 +12,7 @@
   {title:'02 / ENGINEERING',desc:'Build the system behind the screen.',link:'#apps',color:[178,218,255],spread:.34},
   {title:'03 / AUTOMATION',desc:'Connect the steps. Remove the repetition.',link:'#automation',color:[246,189,103],spread:.52}
  ];
- let mode=0,paused=reduce.matches,visible=true,hidden=document.hidden,frame=0,width=0,height=0,dpr=1,last=0,yaw=-.36,pitch=.21,targetYaw=-.36,targetPitch=.21,auto=.0,spread=.16,scroll=0,drag=null;
+ let mode=0,paused=reduce.matches,visible=true,hidden=document.hidden,frame=0,width=0,height=0,dpr=1,last=0,yaw=-.60,pitch=.28,targetYaw=-.60,targetPitch=.28,auto=.0,spread=.16,scroll=0,drag=null;
  const btn=root.querySelector('#scene-motion'),modeButtons=[...root.querySelectorAll('[data-scene]')];
  const v=(x,y,z)=>[x,y,z],sub=(a,b)=>a.map((n,i)=>n-b[i]),norm=a=>{const l=Math.hypot(...a)||1;return a.map(n=>n/l)},cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],dot=(a,b)=>a.reduce((s,n,i)=>s+n*b[i],0);
  const rgb=(c,k=1)=>'rgb('+c.map(n=>Math.min(255,Math.max(0,Math.round(n*k)))).join(',')+')';
@@ -77,9 +77,9 @@
   root.classList.add('scene-ready');
  }
  function resize(){const rect=canvas.getBoundingClientRect();width=Math.round(rect.width);height=Math.round(rect.height);dpr=Math.min(devicePixelRatio||1,1.5);if(width&&height){canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);draw()}}
- function tick(t){frame=0;if(!visible||hidden||paused)return;if(t-last>30){last=t;auto+=.0035;targetPitch=.21+scroll*.12; yaw+=(targetYaw-yaw)*.075;pitch+=(targetPitch-pitch)*.075;spread+=(modeData[mode].spread-spread)*.08;draw()}frame=requestAnimationFrame(tick)}
+ function tick(t){frame=0;if(!visible||hidden||paused)return;if(t-last>30){last=t;auto+=.0035;targetPitch=.28+scroll*.12; yaw+=(targetYaw-yaw)*.075;pitch+=(targetPitch-pitch)*.075;spread+=(modeData[mode].spread-spread)*.08;draw()}frame=requestAnimationFrame(tick)}
  function schedule(){if(!frame&&visible&&!hidden&&!paused)frame=requestAnimationFrame(tick)}
- function toggle(val){paused=val;if(paused&&frame){cancelAnimationFrame(frame);frame=0}btn.textContent=paused?'Play motion':'Pause motion';btn.setAttribute('aria-pressed',String(paused));root.dataset.motion=paused?'paused':'playing';if(paused){auto=0;yaw=targetYaw;pitch=targetPitch;spread=modeData[mode].spread;draw()}else schedule()}
+ function toggle(val){paused=val;if(paused&&frame){cancelAnimationFrame(frame);frame=0}btn.textContent=paused?'Play motion':'Pause motion';btn.setAttribute('aria-pressed',String(paused));root.dataset.motion=paused?'paused':'playing';document.documentElement.dataset.studioMotion=paused?'paused':'playing';if(paused){auto=0;yaw=targetYaw;pitch=targetPitch;spread=modeData[mode].spread;draw()}else schedule()}
  function select(next){mode=next;modeButtons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===mode)));root.querySelector('#scene-title').textContent=modeData[mode].title;root.querySelector('#scene-description').textContent=modeData[mode].desc;root.querySelector('#scene-explore').href=modeData[mode].link;root.style.setProperty('--scene-accent',rgb(modeData[mode].color));if(paused){spread=modeData[mode].spread;draw()}else schedule()}
  btn.addEventListener('click',()=>toggle(!paused));modeButtons.forEach((b,i)=>b.addEventListener('click',()=>select(i)));
  root.querySelector('#scene-left').addEventListener('click',()=>{targetYaw-=.30;if(paused){yaw=targetYaw;draw()}else schedule()});root.querySelector('#scene-right').addEventListener('click',()=>{targetYaw+=.30;if(paused){yaw=targetYaw;draw()}else schedule()});
