@@ -14,6 +14,7 @@ try{
   check(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),w+' homepage no overflow');
   check(await page.locator('#signal-canvas').evaluate(c=>{const d=c.getContext('2d').getImageData(0,0,c.width,c.height).data;let opaque=0;for(let i=3;i<d.length;i+=64)if(d[i]>150)opaque++;return opaque>10}),w+' actual 3D canvas pixels');
   check(await page.locator('#scene-motion').innerText()==='Play motion',w+' reduced-motion initial pause');
+  await page.screenshot({path:'qa-artifacts/initial-'+w+'.png',animations:'disabled'});
   await page.locator('[data-scene="automate"]').click();check(await page.locator('#scene-title').innerText()==='03 / AUTOMATION',w+' 3D layer control');
   await page.locator('#scene-right').click();await page.locator('#scene-motion').click();await page.locator('#scene-motion').click();check(await page.locator('#scene-motion').innerText()==='Play motion',w+' manual motion controls');
   await page.locator('[data-mode="test"]').click();check((await page.locator('#mode-link').getAttribute('href')).includes('homes.html'),w+' featured exhibit selection');
@@ -22,6 +23,7 @@ try{
   await page.locator('[data-service="Business automation"]').click();check(await page.locator('input[name=service][value="Business automation"]').isChecked(),w+' brief selection preserved');
   check(await page.locator('#apps .app-piece h3').count()===5,w+' five application examples preserved');
   check(await page.locator('#automation .workflow-run-link').count()===4,w+' four actual workflow deep links preserved');
+  for(const img of await page.locator('#apps .app-visual img').all()){await img.scrollIntoViewIfNeeded(); await img.evaluate(e=>e.decode());check(await img.evaluate(e=>e.naturalWidth>0),w+' actual app evidence decoded')}
   await page.evaluate(()=>window.scrollTo(0,0));
   await page.locator('#scene-motion').waitFor();
   await page.screenshot({path:'qa-artifacts/home-'+w+'.png',animations:'disabled'});
@@ -40,6 +42,7 @@ try{
   check(errs.length===0,w+' no page errors: '+errs.join(';'));
   await context.close();
  }
+ const animated=await browser.newContext({viewport:{width:1200,height:800},reducedMotion:'no-preference'}); const anim=await animated.newPage();await anim.goto(root);await anim.locator('.scene-ready').waitFor();const pixels=async()=>anim.locator('#signal-canvas').evaluate(c=>c.toDataURL());const first=await pixels();await anim.waitForTimeout(350);check(first!==await pixels(),'default animation changes rendered pixels');await anim.locator('#scene-motion').click();const still=await pixels();await anim.waitForTimeout(200);check(still===await pixels(),'pause freezes actual 3D motion');await animated.close();
  const context=await browser.newContext({viewport:{width:390,height:844},javaScriptEnabled:false});const page=await context.newPage();await page.goto(root);
  check(await page.locator('.scene-fallback').isVisible(),'JS-off original fallback');check(await page.locator('a[href="#contact"]').first().isVisible(),'JS-off contact accessible');check(await page.locator('#work .project').count()===5,'JS-off project evidence visible');await context.close();
  console.log('TOTAL CHECKS',checks);
